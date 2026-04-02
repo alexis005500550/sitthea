@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monaco — Guide Prestige 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azure: #C8E8F5;
+    --azure-deep: #7BC4E2;
+    --azure-sky: #EAF6FC;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E9C4;
+    --white: #FFFFFF;
+    --off-white: #F8FBFD;
+    --navy: #1A3A5C;
+    --navy-light: #2A5480;
+    --yellow: #F5D76E;
+    --yellow-warm: #FAE896;
+    --text-dark: #1A2E42;
+    --text-mid: #3A5A7A;
+    --text-light: #6B8CA8;
+    --shadow: rgba(26, 58, 92, 0.12);
+    --green: #2ECC71;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── WAVES ─── */
+  .wave-container {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 220px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .wave { position: absolute; bottom: 0; left: 0; width: 200%; height: 100%; }
+  .wave svg { width: 100%; height: 100%; }
+  .wave1 { animation: wave-move 8s ease-in-out infinite; opacity: 0.35; }
+  .wave2 { animation: wave-move 12s ease-in-out infinite reverse; opacity: 0.25; }
+  .wave3 { animation: wave-move 6s ease-in-out infinite; opacity: 0.15; }
+  @keyframes wave-move {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-25%); }
+  }
+
+  /* ─── NAV ─── */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(26,58,92,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 20px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 14px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s, border-bottom-color 0.2s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .nav-btn .nav-icon { font-size: 13px; }
+  .nav-btn:hover { color: var(--gold-light); }
+  .nav-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 45%, var(--azure-deep) 100%);
+    padding: 60px 40px 120px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 20px; left: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,196,226,0.2) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 10px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; padding: 7px 20px; border-radius: 20px;
+    margin-bottom: 28px; backdrop-filter: blur(4px);
+    background: rgba(201,168,76,0.08);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 76px); font-weight: 300;
+    color: var(--white); letter-spacing: 2px; line-height: 1.1; margin-bottom: 14px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-size: 12px; font-weight: 400; color: var(--azure); letter-spacing: 2px; text-transform: uppercase; }
+  .gold-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 22px auto; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── MAIN ─── */
+  main { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 50px 30px 160px; }
+  .section-label { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .section-title { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 300; color: var(--navy); margin-bottom: 50px; letter-spacing: 1px; }
+  .section-title span { font-style: italic; color: var(--azure-deep); }
+
+  /* ─── CALENDAR GRID ─── */
+  .calendar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 900px) { .calendar-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .calendar-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .month-card {
+    background: var(--white); border-radius: 18px; padding: 28px 22px 24px;
+    cursor: pointer; position: relative; overflow: hidden;
+    border: 1px solid rgba(123,196,226,0.25); box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s ease, border-color 0.3s;
+    animation: card-in 0.6s ease both;
+  }
+  .month-card:nth-child(1){animation-delay:0.05s} .month-card:nth-child(2){animation-delay:0.10s}
+  .month-card:nth-child(3){animation-delay:0.15s} .month-card:nth-child(4){animation-delay:0.20s}
+  .month-card:nth-child(5){animation-delay:0.25s} .month-card:nth-child(6){animation-delay:0.30s}
+  .month-card:nth-child(7){animation-delay:0.35s} .month-card:nth-child(8){animation-delay:0.40s}
+  .month-card:nth-child(9){animation-delay:0.45s} .month-card:nth-child(10){animation-delay:0.50s}
+  .month-card:nth-child(11){animation-delay:0.55s} .month-card:nth-child(12){animation-delay:0.60s}
+
+  @keyframes card-in { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  .month-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--azure-deep), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .month-card:hover::before { transform: scaleX(1); }
+  .month-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,58,92,0.16); border-color: rgba(123,196,226,0.6); }
+
+  .card-month-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: var(--azure); line-height: 1; margin-bottom: 4px; letter-spacing: -1px; }
+  .card-month-name { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .card-event-name { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: var(--navy); line-height: 1.3; margin-bottom: 10px; }
+  .card-tag { display: inline-block; background: var(--azure-sky); color: var(--navy-light); font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 10px; }
+  .card-arrow { position: absolute; bottom: 20px; right: 20px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--azure-deep), var(--navy)); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease, opacity 0.3s; opacity: 0; }
+  .month-card:hover .card-arrow { opacity: 1; transform: scale(1.1); }
+  .card-arrow svg { width: 14px; height: 14px; fill: white; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(10,25,47,0.65); backdrop-filter: blur(8px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; padding: 20px; }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal { background: var(--white); border-radius: 24px; max-width: 560px; width: 100%; overflow: hidden; transform: translateY(30px) scale(0.97); transition: transform 0.4s cubic-bezier(.23,1,.32,1); box-shadow: 0 30px 80px rgba(10,25,47,0.3); }
+  .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+  .modal-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, var(--azure-deep) 100%); padding: 36px 36px 28px; position: relative; overflow: hidden; }
+  .modal-header::after { content: ''; position: absolute; bottom: -30px; right: -30px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%); }
+  .modal-month-label { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--white); line-height: 1.2; position: relative; z-index: 1; }
+  .modal-close { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 10; }
+  .modal-close:hover { background: rgba(255,255,255,0.25); }
+  .modal-body { padding: 30px 36px 36px; }
+  .detail-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .detail-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--azure-sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+  .detail-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 3px; }
+  .detail-value { font-size: 13px; font-weight: 500; color: var(--text-dark); line-height: 1.5; }
+  .modal-description { background: var(--azure-sky); border-left: 3px solid var(--azure-deep); border-radius: 0 12px 12px 0; padding: 16px 18px; margin: 20px 0; font-size: 13px; line-height: 1.8; color: var(--text-mid); }
+  .modal-price { background: linear-gradient(135deg, var(--gold-pale), var(--yellow-warm)); border-radius: 12px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .price-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); opacity: 0.7; }
+  .price-value { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--navy); }
+  .modal-cta { display: block; text-align: center; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 16px 30px; border-radius: 50px; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 6px 20px rgba(26,58,92,0.3); }
+  .modal-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,58,92,0.4); }
+  .modal-cta span { color: var(--gold-light); margin-left: 8px; }
+
+  /* ─── RESTAURANTS & HÔTELS GRID ─── */
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:580px){.cards-grid{grid-template-columns:1fr}}
+
+  .place-card {
+    background: var(--white); border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(123,196,226,0.2); box-shadow: 0 4px 24px var(--shadow);
+    transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s;
+    animation: card-in 0.5s ease both;
+  }
+  .place-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,58,92,0.16); }
+
+  .place-card-header {
+    height: 130px; display: flex; align-items: center; justify-content: center;
+    font-size: 54px; position: relative; overflow: hidden;
+  }
+  .place-card-body { padding: 22px; }
+  .place-badge {
+    display: inline-block; font-size: 9px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .badge-gold { background: var(--gold-pale); color: #7a5a10; }
+  .badge-blue { background: var(--azure-sky); color: var(--navy-light); }
+  .badge-green { background: #E8F8EE; color: #1a6b3a; }
+  .badge-red { background: #FEF0F0; color: #9b2020; }
+
+  .place-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600;
+    color: var(--navy); margin-bottom: 6px; line-height: 1.2;
+  }
+  .place-subtitle { font-size: 11px; color: var(--text-light); margin-bottom: 12px; font-weight: 500; }
+  .place-desc { font-size: 12px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+
+  .stars-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .stars { color: #F5A623; font-size: 13px; letter-spacing: 1px; }
+  .rating-badge { background: var(--navy); color: white; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .rating-source { font-size: 10px; color: var(--text-light); font-weight: 500; }
+
+  .trust-row { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+  .trust-logo { background: #00B67A; color: white; font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px; }
+  .trust-score { font-size: 12px; font-weight: 600; color: var(--text-dark); }
+  .trust-reviews { font-size: 10px; color: var(--text-light); }
+
+  .place-info-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--text-mid); }
+  .place-info-row span:first-child { font-size: 13px; }
+
+  .place-price { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--navy); margin-top: 10px; }
+  .place-price-label { font-size: 9px; color: var(--text-light); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+
+  .place-cta {
+    display: block; text-align: center; margin-top: 16px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white; font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 12px; border-radius: 30px;
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 14px rgba(26,58,92,0.25);
+  }
+  .place-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,92,0.35); }
+
+  /* ─── MICHELIN STARS ─── */
+  .michelin-stars { display: flex; gap: 3px; margin-bottom: 8px; }
+  .michelin-star { width: 16px; height: 16px; background: #e3001b; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; color: white; font-weight: 700; }
+
+  /* ─── PARKING ─── */
+  .parking-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 40px; }
+  @media(max-width:700px){.parking-grid{grid-template-columns:1fr}}
+
+  .parking-card {
+    background: var(--white); border-radius: 20px; padding: 28px;
+    border: 1px solid rgba(123,196,226,0.2); box-shadow: 0 4px 20px var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .parking-card::before {
+    content: attr(data-icon);
+    position: absolute; right: 20px; top: 20px; font-size: 36px; opacity: 0.12;
+  }
+  .parking-card-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .parking-card-sub { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .parking-info { font-size: 12px; color: var(--text-mid); line-height: 1.7; }
+  .parking-tip { background: var(--azure-sky); border-left: 3px solid var(--azure-deep); border-radius: 0 10px 10px 0; padding: 12px 15px; margin-top: 14px; font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+  .parking-tip strong { color: var(--navy); }
+
+  .price-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 12px; }
+  .price-table th { background: var(--navy); color: white; padding: 8px 12px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .price-table td { padding: 8px 12px; border-bottom: 1px solid rgba(123,196,226,0.15); color: var(--text-mid); }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table .free { color: #2ECC71; font-weight: 700; }
+
+  .tip-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .tip-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+  .tip-list li::before { content: '✦'; color: var(--gold); font-size: 10px; margin-top: 2px; flex-shrink: 0; }
+
+  .app-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--navy); color: white; font-size: 10px; font-weight: 600;
+    padding: 7px 14px; border-radius: 20px; text-decoration: none; margin: 4px 4px 0 0;
+    letter-spacing: 0.5px; transition: background 0.2s;
+  }
+  .app-pill:hover { background: var(--navy-light); }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 50%, var(--azure-deep) 100%);
+    border-radius: 28px; padding: 60px 50px; text-align: center;
+    position: relative; overflow: hidden; margin-bottom: 50px;
+  }
+  .newsletter-hero::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+  }
+  .newsletter-hero::after {
+    content: ''; position: absolute; bottom: -50px; left: -50px;
+    width: 250px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,196,226,0.18) 0%, transparent 70%);
+  }
+  .newsletter-label { font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+  .newsletter-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 5vw, 52px); font-weight: 300; color: white; margin-bottom: 16px; line-height: 1.1; position: relative; z-index: 1; }
+  .newsletter-title em { font-style: italic; color: var(--gold-light); }
+  .newsletter-sub { font-size: 13px; color: rgba(200,232,245,0.85); line-height: 1.7; max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 1; }
+
+  .newsletter-form { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; position: relative; z-index: 1; }
+  @media(max-width:580px){ .newsletter-form{flex-direction:column} }
+  .nl-input {
+    flex: 1; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px; padding: 16px 24px; color: white; font-family: 'Montserrat', sans-serif;
+    font-size: 13px; outline: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .nl-input::placeholder { color: rgba(255,255,255,0.45); }
+  .nl-input:focus { border-color: var(--gold); background: rgba(255,255,255,0.18); }
+  .nl-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--navy); font-family: 'Montserrat', sans-serif; font-size: 11px;
+    font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 16px 30px; border-radius: 50px; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+  }
+  .nl-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.5); }
+
+  .nl-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media(max-width:700px){.nl-perks{grid-template-columns:1fr}}
+
+  .nl-perk { background: var(--white); border-radius: 18px; padding: 28px 24px; text-align: center; border: 1px solid rgba(123,196,226,0.2); box-shadow: 0 4px 20px var(--shadow); }
+  .nl-perk-icon { font-size: 36px; margin-bottom: 16px; }
+  .nl-perk-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .nl-perk-desc { font-size: 12px; color: var(--text-mid); line-height: 1.7; }
+
+  .nl-success {
+    display: none; background: #E8F8EE; border: 1px solid #2ECC71; border-radius: 12px;
+    padding: 16px 24px; text-align: center; font-size: 13px; color: #1a6b3a;
+    font-weight: 600; margin-top: 16px; max-width: 500px; margin: 16px auto 0;
+  }
+
+  .social-section { text-align: center; margin-top: 50px; }
+  .social-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--navy); margin-bottom: 10px; }
+  .social-sub { font-size: 12px; color: var(--text-light); margin-bottom: 28px; }
+  .social-icons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px;
+    border-radius: 50px; font-size: 12px; font-weight: 600; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s; letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.15);
+  }
+  .social-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(26,58,92,0.2); }
+  .social-btn.instagram { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white; }
+  .social-btn.facebook { background: #1877F2; color: white; }
+  .social-btn.youtube { background: #FF0000; color: white; }
+  .social-btn.twitter { background: #1DA1F2; color: white; }
+
+  /* ─── FOOTER ─── */
+  footer { position: relative; z-index: 1; text-align: center; padding: 30px; font-size: 11px; color: var(--text-light); letter-spacing: 1px; }
+  footer span { color: var(--gold); }
+
+  /* ─── SECTION SEPARATOR ─── */
+  .section-sep { margin-bottom: 60px; }
+
+  /* ─── GRADIENT BG CARDS ─── */
+  .grad-mint { background: linear-gradient(135deg, #d4f1e4, #b8e8d4); }
+  .grad-azure { background: linear-gradient(135deg, #d4eef8, #b8d8f0); }
+  .grad-gold { background: linear-gradient(135deg, #f9ead4, #f5d8b0); }
+  .grad-rose { background: linear-gradient(135deg, #f8d4e4, #f0b8cc); }
+  .grad-lavender { background: linear-gradient(135deg, #e4d4f8, #d0b8f0); }
+  .grad-sky { background: linear-gradient(135deg, #d4e8f8, #b0d4f5); }
+
+  /* ─── FILTER TABS ─── */
+  .filter-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+  .filter-tab {
+    padding: 8px 20px; border-radius: 30px; font-size: 10px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; border: 1px solid rgba(123,196,226,0.4);
+    background: var(--white); color: var(--text-mid); cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px var(--shadow);
+  }
+  .filter-tab.active, .filter-tab:hover { background: var(--navy); color: white; border-color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- VAGUES ANIMÉES -->
+<div class="wave-container">
+  <div class="wave wave1"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,60 C180,10 360,110 540,60 C720,10 900,110 1080,60 C1260,10 1350,80 1440,60 L1440,120 L0,120 Z" fill="#C8E8F5"/></svg></div>
+  <div class="wave wave2"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 C200,30 400,120 600,70 C800,20 1000,100 1200,60 C1320,35 1400,90 1440,70 L1440,120 L0,120 Z" fill="#7BC4E2"/></svg></div>
+  <div class="wave wave3"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,90 C240,40 480,130 720,80 C960,30 1200,110 1440,75 L1440,120 L0,120 Z" fill="#1A3A5C"/></svg></div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">✦ Principauté de Monaco ✦</div>
+  <h1>Monaco<br><em>Guide Prestige 2025</em></h1>
+  <div class="gold-divider"></div>
+  <p class="hero-sub">Événements · Gastronomie · Hébergements · Parking · Newsletter</p>
+</header>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <button class="nav-btn active" onclick="switchPage('events')"><span class="nav-icon">🗓</span> Événements</button>
+  <button class="nav-btn" onclick="switchPage('restaurants')"><span class="nav-icon">🍽</span> Restaurants</button>
+  <button class="nav-btn" onclick="switchPage('hotels')"><span class="nav-icon">🏨</span> Hébergements</button>
+  <button class="nav-btn" onclick="switchPage('parking')"><span class="nav-icon">🅿</span> Parking</button>
+  <button class="nav-btn" onclick="switchPage('newsletter')"><span class="nav-icon">✉</span> Newsletter</button>
+</nav>
+
+<!-- ══════════════ PAGE ÉVÉNEMENTS ══════════════ -->
+<div class="page active" id="page-events">
+  <main>
+    <div class="section-label">Agenda annuel</div>
+    <h2 class="section-title">Sélectionnez un <span>mois</span></h2>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </main>
+</div>
+
+<!-- ══════════════ PAGE RESTAURANTS ══════════════ -->
+<div class="page" id="page-restaurants">
+  <main>
+    <div class="section-label">Gastronomie de prestige</div>
+    <h2 class="section-title">Les meilleures <span>tables</span> de Monaco</h2>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCards('all', this)">Tout</button>
+      <button class="filter-tab" onclick="filterCards('etoile', this)">⭐ Étoilés Michelin</button>
+      <button class="filter-tab" onclick="filterCards('bistronomie', this)">🍷 Bistronomie</button>
+      <button class="filter-tab" onclick="filterCards('vue-mer', this)">🌊 Vue Mer</button>
+    </div>
+    <div class="cards-grid" id="restaurantsGrid"></div>
+  </main>
+</div>
+
+<!-- ══════════════ PAGE HÉBERGEMENTS ══════════════ -->
+<div class="page" id="page-hotels">
+  <main>
+    <div class="section-label">Adresses d'exception</div>
+    <h2 class="section-title">Hébergements <span>recommandés</span></h2>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCards('all', this, 'hotels')">Tout</button>
+      <button class="filter-tab" onclick="filterCards('palace', this, 'hotels')">👑 Palaces</button>
+      <button class="filter-tab" onclick="filterCards('boutique', this, 'hotels')">🌿 Boutique</button>
+      <button class="filter-tab" onclick="filterCards('resort', this, 'hotels')">🏊 Resort</button>
+    </div>
+    <div class="cards-grid" id="hotelsGrid"></div>
+  </main>
+</div>
+
+<!-- ══════════════ PAGE PARKING ══════════════ -->
+<div class="page" id="page-parking">
+  <main>
+    <div class="section-label">Guide pratique</div>
+    <h2 class="section-title">Se garer à <span>Monaco</span></h2>
+
+    <div class="parking-grid">
+
+      <div class="parking-card" data-icon="🅿">
+        <div class="parking-card-title">Tarifs publics 2025</div>
+        <div class="parking-card-sub">Tous parkings publics</div>
+        <table class="price-table">
+          <tr><th>Durée</th><th>Tarif</th></tr>
+          <tr><td>1ère heure</td><td class="free">GRATUITE</td></tr>
+          <tr><td>1h15</td><td>2,80 €</td></tr>
+          <tr><td>1h30</td><td>4,40 €</td></tr>
+          <tr><td>2h00</td><td>7,30 €</td></tr>
+          <tr><td>3h00</td><td>11,60 €</td></tr>
+          <tr><td>4h00</td><td>14,50 €</td></tr>
+          <tr><td>Nuit (19h–8h)</td><td class="free">0,40–0,70 €/15min</td></tr>
+          <tr><td>Dimanche (voirie)</td><td class="free">GRATUIT</td></tr>
+        </table>
+        <div class="parking-tip">
+          <strong>💡 Astuce :</strong> Pour les voitures 100 % électriques, le stationnement en voirie est gratuit toute la semaine sur présentation de justificatif.
+        </div>
+      </div>
+
+      <div class="parking-card" data-icon="🗺">
+        <div class="parking-card-title">Parkings recommandés</div>
+        <div class="parking-card-sub">Les meilleurs spots</div>
+        <div class="parking-info">
+          <ul class="tip-list">
+            <li><strong>Parking des Salines</strong> — ~1 800 places. Idéal pour les longues journées. Forfait 7,50 € demi-journée / 11 € journée complète. Parfait à l'entrée ouest de Monaco.</li>
+            <li><strong>Parking du Casino</strong> — Cœur de Monte-Carlo, Place du Casino. Accès immédiat aux boutiques de luxe et hôtels palace.</li>
+            <li><strong>Grimaldi Forum</strong> — Zone Larvotto. Idéal pour les événements et le Monaco Yacht Show. Tarif standard.</li>
+            <li><strong>Port Hercule</strong> — Vue sur les yachts. Accès direct au Port et à La Condamine. Plébiscité pour les soirées.</li>
+            <li><strong>Parking Viaduc</strong> — Alternative économique, bien relié au centre en ascenseurs publics gratuits.</li>
+            <li><strong>Zac Saint-Antoine (Cap d'Ail)</strong> — Parking-relais à l'entrée de Monaco. 4 € pour 2h. Navette gratuite vers le centre.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="parking-card" data-icon="📱">
+        <div class="parking-card-title">Applications utiles</div>
+        <div class="parking-card-sub">Paiement & disponibilité</div>
+        <div class="parking-info">
+          <p style="margin-bottom: 14px;">Vérifiez les places disponibles en temps réel et payez depuis votre smartphone :</p>
+          <a href="https://parkings.mc" class="app-pill" target="_blank">🅿 Monaco Parkings</a>
+          <a href="#" class="app-pill">📱 Monapass</a>
+          <a href="#" class="app-pill">💳 PayByPhone</a>
+        </div>
+        <div class="parking-tip">
+          <strong>💡 Carte Multiparc :</strong> Pour les visiteurs réguliers, cette carte prépayée offre 20 à 40 % de réduction sur l'ensemble des parkings publics de la Principauté.
+        </div>
+      </div>
+
+      <div class="parking-card" data-icon="⚡">
+        <div class="parking-card-title">Bornes électriques</div>
+        <div class="parking-card-sub">Monaco & mobilité verte</div>
+        <div class="parking-info">
+          <p style="margin-bottom: 14px;">Monaco intègre des bornes de recharge dans ses parkings les plus modernes :</p>
+          <ul class="tip-list">
+            <li>Parking des <strong>Salines</strong> — nombreuses bornes rapides</li>
+            <li>Parking <strong>Testimonio</strong> — réseau Smeg / Monaco ON</li>
+            <li>Parking <strong>Grimaldi Forum</strong> — bornes accessibles aux clients</li>
+            <li>Parking du <strong>Casino</strong> & <strong>Portier</strong> — recharge disponible</li>
+            <li>Les véhicules 100 % électriques bénéficient d'une remise tarifaire sur abonnement</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Conseils généraux -->
+    <div style="background: var(--white); border-radius: 20px; padding: 36px; border: 1px solid rgba(123,196,226,0.2); box-shadow: 0 4px 20px var(--shadow);">
+      <div class="section-label" style="text-align:left; margin-bottom:16px;">Conseils d'expert</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; color:var(--navy); margin-bottom:24px;">Évitez les pièges courants</h3>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;">
+        <div class="parking-tip" style="border-radius:12px; border-left:3px solid var(--gold)">
+          <strong>🚗 Grand Prix & événements</strong><br>Pendant le GP F1, la majorité des rues sont fermées. Privilégiez train (Nice–Monaco) ou hélicoptère. Les parkings affichent complet 48h à l'avance.
+        </div>
+        <div class="parking-tip" style="border-radius:12px; border-left:3px solid var(--gold)">
+          <strong>🏔 Le Rocher (Monaco-Ville)</strong><br>Accès interdit aux non-résidents en voiture. Garez-vous au parking du Port Hercule et prenez l'ascenseur public gratuit jusqu'au palais.
+        </div>
+        <div class="parking-tip" style="border-radius:12px; border-left:3px solid var(--gold)">
+          <strong>🌙 Soirées casino & dîner</strong><br>Arrivez après 19h pour bénéficier des tarifs nocturnes (0,40–0,70 €/15 min). Une soirée entière vous coûtera moins de 8 €.
+        </div>
+        <div class="parking-tip" style="border-radius:12px; border-left:3px solid var(--gold)">
+          <strong>🏘 Option Beausoleil</strong><br>La commune française voisine offre un stationnement gratuit à quelques minutes à pied du centre de Monaco. Idéal pour les visites en journée.
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════ PAGE NEWSLETTER ══════════════ -->
+<div class="page" id="page-newsletter">
+  <main>
+
+    <div class="newsletter-hero">
+      <div class="newsletter-label">✦ Restez informé ✦</div>
+      <h2 class="newsletter-title">L'agenda <em>Monaco</em><br>dans votre boîte mail</h2>
+      <p class="newsletter-sub">Recevez chaque mois les meilleurs événements, les nouvelles tables étoilées, les offres exclusives d'hébergement et les conseils d'initiés de la Principauté.</p>
+
+      <div class="newsletter-form">
+        <input type="email" id="nlEmail" class="nl-input" placeholder="votre@email.com" />
+        <button class="nl-btn" onclick="handleNewsletter()">S'inscrire →</button>
+      </div>
+      <div class="nl-success" id="nlSuccess">
+        ✓ Bienvenue dans la Principauté ! Votre inscription est confirmée. À très bientôt.
+      </div>
+      <p style="font-size:10px; color:rgba(255,255,255,0.4); margin-top:16px; position:relative; z-index:1;">Aucun spam · Désabonnement en 1 clic · Données protégées RGPD</p>
+    </div>
+
+    <!-- Avantages -->
+    <div class="section-label">Ce que vous recevrez</div>
+    <h2 class="section-title" style="margin-bottom:30px;">Votre <span>avantage</span> exclusif</h2>
+
+    <div class="nl-perks" style="margin-bottom:60px;">
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🗓</div>
+        <div class="nl-perk-title">Agenda mensuel</div>
+        <div class="nl-perk-desc">Tous les événements du mois — Formule 1, Rallye, Cirque, Yacht Show — compilés et commentés par notre équipe locale avant leur annonce officielle.</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🍽</div>
+        <div class="nl-perk-title">Tables du moment</div>
+        <div class="nl-perk-desc">Les nouvelles étoiles Michelin, les ouvertures de restaurants, les menus dégustation exclusifs et les offres spéciales des grandes maisons de la Principauté.</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🏨</div>
+        <div class="nl-perk-title">Offres hôtelières</div>
+        <div class="nl-perk-desc">Tarifs privilégiés dans les palaces et boutique-hôtels de Monaco. Des packages exclusifs pour les grands événements, négociés pour nos abonnés en avant-première.</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🎯</div>
+        <div class="nl-perk-title">Conseils d'initiés</div>
+        <div class="nl-perk-desc">Les adresses secrètes, les meilleures terrasses cachées, les parkings malins et les astuces pour vivre Monaco comme un local, sans les pièges touristiques.</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🎟</div>
+        <div class="nl-perk-title">Préventes & billets</div>
+        <div class="nl-perk-desc">Accès prioritaire aux billets Grand Prix, Masters de tennis, Monaco Yacht Show et festivals. Certaines places s'arrachent en quelques minutes — nos abonnés ont 48h d'avance.</div>
+      </div>
+      <div class="nl-perk">
+        <div class="nl-perk-icon">🌊</div>
+        <div class="nl-perk-title">Art de vivre</div>
+        <div class="nl-perk-desc">La Côte d'Azur au quotidien : météo marine, meilleures plages secrètes, balades en bateau, excursions depuis Monaco vers l'arrière-pays et les villages perchés.</div>
+      </div>
+    </div>
+
+    <!-- Réseaux sociaux -->
+    <div class="social-section">
+      <div class="gold-divider"></div>
+      <h3 class="social-title" style="margin-top:30px;">Suivez Monaco en direct</h3>
+      <p class="social-sub">Photos, stories et actualités de la Principauté au quotidien</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/monacogouvt" target="_blank" class="social-btn instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/Monaco" target="_blank" class="social-btn facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.youtube.com/@Monaco" target="_blank" class="social-btn youtube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          YouTube
+        </a>
+        <a href="https://twitter.com/Monaco" target="_blank" class="social-btn twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+          Twitter / X
+        </a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  © 2025 Monaco Tourisme &nbsp;·&nbsp; <span>Côte d'Azur</span> &nbsp;·&nbsp; Tous droits réservés
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-month-label" id="modalMonth"></div>
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+    <div class="modal-body">
+      <div class="detail-row"><div class="detail-icon">📅</div><div class="detail-info"><div class="detail-label">Date</div><div class="detail-value" id="modalDate"></div></div></div>
+      <div class="detail-row"><div class="detail-icon">🕐</div><div class="detail-info"><div class="detail-label">Horaires</div><div class="detail-value" id="modalTime"></div></div></div>
+      <div class="detail-row"><div class="detail-icon">📍</div><div class="detail-info"><div class="detail-label">Localisation</div><div class="detail-value" id="modalLocation"></div></div></div>
+      <div class="modal-description" id="modalDesc"></div>
+      <div class="modal-price"><div><div class="price-label">Tarif</div><div class="price-value" id="modalPrice"></div></div></div>
+      <a href="#" id="modalLink" class="modal-cta" target="_blank" rel="noopener">Réserver sur le site officiel <span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── NAVIGATION ──
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── FILTER ──
+function filterCards(tag, btn, section) {
+  const container = section === 'hotels' ? document.getElementById('hotelsGrid') : document.getElementById('restaurantsGrid');
+  btn.parentElement.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  container.querySelectorAll('.place-card').forEach(card => {
+    card.style.display = (tag === 'all' || card.dataset.tag === tag) ? '' : 'none';
+  });
+}
+
+// ── EVENTS DATA ──
+const events = [
+  { month:"Janvier", num:"01", tag:"Sport", eventName:"Rallye Monte-Carlo", date:"16 – 19 janvier 2025", time:"Spéciales nocturnes dès 18h00", location:"Place du Casino · Principauté de Monaco", description:"L'épreuve d'ouverture du Championnat du Monde des Rallyes (WRC). Les meilleures équipes s'affrontent sur les routes enneigées des Alpes avant de converger vers Monaco pour une arrivée triomphale sur la Place du Casino.", price:"Accès gratuit — Tribunes à partir de 35 €", link:"https://www.acm.mc/rallye/" },
+  { month:"Février", num:"02", tag:"Culture", eventName:"Festival du Cirque de Monte-Carlo", date:"30 janvier – 9 février 2025", time:"19h30 (soirées) · 15h00 (matinées weekends)", location:"Chapiteau de Fontvieille — Monaco", description:"Fondé par le Prince Rainier III, ce festival est considéré comme le plus prestigieux au monde dans l'art du cirque. Les plus grands artistes internationaux se disputent les Clowns d'Or, d'Argent et de Bronze sous la direction de la Princesse Stéphanie.", price:"À partir de 35 € · Soirée Gala : 120 €", link:"https://www.montecarlofestival.mc/" },
+  { month:"Mars", num:"03", tag:"Sport", eventName:"Masters de Monte-Carlo — Préouverture", date:"3 – 9 mars 2025", time:"10h00 – 20h00", location:"Monte-Carlo Country Club — Roquebrune-Cap-Martin", description:"Avant les grands tableaux, la Semaine des Juniors du Rolex Monte-Carlo Masters met en lumière les futures stars du tennis mondial. Un cadre exceptionnel sur les courts en terre battue au-dessus de la Méditerranée.", price:"Entrée gratuite pour les phases préliminaires", link:"https://www.montecarlotennismaster.com/" },
+  { month:"Avril", num:"04", tag:"Sport", eventName:"Rolex Monte-Carlo Masters (ATP 1000)", date:"4 – 13 avril 2025", time:"11h00 – 21h00", location:"Monte-Carlo Country Club — Roquebrune-Cap-Martin", description:"L'un des tournois ATP Masters 1000 les plus emblématiques sur la Côte d'Azur. Les meilleurs joueurs mondiaux s'affrontent sur la célèbre terre battue du Monte-Carlo Country Club, suspendu au-dessus de la mer.", price:"À partir de 35 € · Court Central (finale) : 180 €", link:"https://www.montecarlotennismaster.com/" },
+  { month:"Mai", num:"05", tag:"Formule 1", eventName:"Grand Prix de Monaco — Formula 1", date:"22 – 25 mai 2025", time:"Qualifications : 15h00 · Course : 15h00", location:"Circuit de Monaco — Principauté de Monaco", description:"La course la plus mythique du calendrier de Formule 1. Dans les ruelles étroites du Rocher, les bolides frôlent les barrières à 300 km/h. Une fête de la vitesse, du glamour et de la tradition que Monaco célèbre depuis 1929.", price:"Tribune à partir de 320 € · Vue port dès 650 €", link:"https://www.formula1.com/en/racing/2025/Monaco.html" },
+  { month:"Juin", num:"06", tag:"Yachting", eventName:"Monaco Yacht Show Preview — Superyacht Cup", date:"7 – 15 juin 2025", time:"9h00 – 18h00", location:"Port Hercule — Monaco", description:"La régate des superyachts de Monaco réunit des voiliers classiques et des monocoques modernes d'exception dans le cadre inégalé du Port Hercule.", price:"Accès spectateurs gratuit depuis les quais", link:"https://www.monacoyachtshow.com/" },
+  { month:"Juillet", num:"07", tag:"Fête nationale", eventName:"Fête Nationale — 14 Juillet & Feux d'Artifice", date:"14 juillet 2025", time:"Feux d'artifice : 22h30", location:"Port Hercule & Baie de Monaco", description:"Monaco célèbre la fête nationale française avec un feu d'artifice magistral depuis le bord de mer. Les couleurs de la France et de Monaco illuminent la baie et le Rocher dans un spectacle pyrotechnique de 30 minutes.", price:"Accès libre sur les quais et terrasses publiques", link:"https://www.visitmonaco.com/" },
+  { month:"Août", num:"08", tag:"Musique", eventName:"Sporting Summer Festival", date:"1er – 30 août 2025", time:"21h00 (portes) · 22h00 (concert)", location:"Salle des Étoiles — Sporting Monte-Carlo", description:"Tout l'été, le Sporting de Monte-Carlo accueille les plus grandes stars mondiales de la musique sur scène ouverte sur la Méditerranée. La Salle des Étoiles, dont le toit s'ouvre sur les étoiles, a vu se produire Elton John, Beyoncé, Sting.", price:"À partir de 85 € · VIP : 250 €", link:"https://www.montecarlosbm.com/fr/spectacle-monaco" },
+  { month:"Septembre", num:"09", tag:"Yachting", eventName:"Monaco Yacht Show", date:"24 – 27 septembre 2025", time:"10h00 – 18h30", location:"Port Hercule — Monaco", description:"Le rendez-vous mondial du superyacht. Plus de 120 superyachts exposés dans le port de Monaco, représentant le nec plus ultra de la construction navale de luxe.", price:"Billet professionnel : 155 € · Grand Public : 50 €", link:"https://www.monacoyachtshow.com/" },
+  { month:"Octobre", num:"10", tag:"E-Sport", eventName:"Monaco ePrix — Formula E", date:"17 – 19 octobre 2025", time:"Course : 14h04", location:"Circuit de Monaco — Principauté de Monaco", description:"Le champion du monde de Formule E investit les mythiques rues de Monaco dans un silence électrique saisissant. Une vision du futur de la compétition automobile.", price:"Tribune à partir de 120 € · Zone Village dès 75 €", link:"https://www.fiaformulae.com/" },
+  { month:"Novembre", num:"11", tag:"Fête nationale", eventName:"Fête Nationale de Monaco", date:"19 novembre 2025", time:"Défilé : 11h00 · Feux d'artifice : 21h00", location:"Place du Palais — Principauté de Monaco", description:"La fête nationale monégasque célèbre la souveraineté de la Principauté. Relève de la garde, messe solennelle, défilé militaire, puis spectacle pyrotechnique nocturne aux couleurs rouge et blanc.", price:"Accès libre — Tribunes officielles sur invitation", link:"https://www.visitmonaco.com/fr/evenements/fete-nationale" },
+  { month:"Décembre", num:"12", tag:"Magie & Luxe", eventName:"Monaco Christmas & Marché de Noël", date:"1er – 26 décembre 2025", time:"11h00 – 22h00 (tous les jours)", location:"Port Hercule & Casino Square — Monaco", description:"Monaco se transforme en un havre féérique pour les fêtes. Marché de Noël, artisans d'exception, illuminations dorées de la Place du Casino, patinoire et ambiance unique entre mer et montagnes.", price:"Entrée gratuite · Activités à partir de 5 €", link:"https://www.visitmonaco.com/fr/evenements/noel" }
+];
+
+// ── BUILD CALENDAR ──
+const grid = document.getElementById('calendarGrid');
+events.forEach(ev => {
+  const card = document.createElement('div');
+  card.className = 'month-card';
+  card.innerHTML = `<div class="card-month-num">${ev.num}</div><div class="card-month-name">${ev.month}</div><div class="card-event-name">${ev.eventName}</div><div class="card-tag">${ev.tag}</div><div class="card-arrow"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 7l5 5-5 5M6 12h12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>`;
+  card.addEventListener('click', () => openModal(ev));
+  grid.appendChild(card);
+});
+
+// ── MODAL ──
+function openModal(ev) {
+  document.getElementById('modalMonth').textContent = `✦  ${ev.month.toUpperCase()} 2025  ✦`;
+  document.getElementById('modalTitle').textContent = ev.eventName;
+  document.getElementById('modalDate').textContent = ev.date;
+  document.getElementById('modalTime').textContent = ev.time;
+  document.getElementById('modalLocation').textContent = ev.location;
+  document.getElementById('modalDesc').textContent = ev.description;
+  document.getElementById('modalPrice').textContent = ev.price;
+  document.getElementById('modalLink').href = ev.link;
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ── RESTAURANTS DATA ──
+const restaurants = [
+  {
+    name: "Le Louis XV — Alain Ducasse",
+    subtitle: "Hôtel de Paris · Place du Casino",
+    desc: "Temple triplement étoilé de la gastronomie méditerranéenne. Chef Emmanuel Pilon aux commandes. Décor monumental classé, service d'exception — le symbole absolu du Monaco gastronomique depuis 1987.",
+    tag: "etoile",
+    badge: "badge-gold", badgeLabel: "⭐⭐⭐ Michelin",
+    michelin: 3,
+    rating: "9.8", ratingSource: "TheFork",
+    trustScore: "4.8/5", trustReviews: "850+ avis",
+    price: "300–500 € / pers.",
+    hours: "Déjeuner & Dîner (fermé mar. & mer.)",
+    link: "https://www.alain-ducasse.com/restaurant/le-louis-xv",
+    grad: "grad-gold", emoji: "👑"
+  },
+  {
+    name: "Blue Bay — Marcel Ravin",
+    subtitle: "Monte-Carlo Bay Hotel · Larvotto",
+    desc: "Fusion caribéenne-méditerranéenne signée par le chef Marcel Ravin, doublement étoilé en 2025. Cuisine des îles et épices inattendues, terrasse panoramique sur la mer. Lauréat du Titre Passion Dessert 2025.",
+    tag: "etoile",
+    badge: "badge-blue", badgeLabel: "⭐⭐ Michelin",
+    michelin: 2,
+    rating: "9.4", ratingSource: "Michelin Guide",
+    trustScore: "4.7/5", trustReviews: "620+ avis",
+    price: "170–220 € / pers.",
+    hours: "Dîner uniquement (mer.–dim.)",
+    link: "https://www.montecarlobay.com/fr/restaurant/blue-bay",
+    grad: "grad-azure", emoji: "🌊"
+  },
+  {
+    name: "L'Abysse Monte-Carlo",
+    subtitle: "Hôtel Hermitage · Yannick Alléno",
+    desc: "Premier restaurant japonais deux étoiles de Monte-Carlo — auréolé seulement 8 mois après son ouverture. Maître sushi Yasunari Okazaki aux commandes, dans l'écrin de l'Hôtel Hermitage.",
+    tag: "etoile",
+    badge: "badge-blue", badgeLabel: "⭐⭐ Michelin",
+    michelin: 2,
+    rating: "9.7", ratingSource: "TheFork",
+    trustScore: "4.9/5", trustReviews: "310+ avis",
+    price: "180–280 € / pers.",
+    hours: "Dîner (mar.–sam.)",
+    link: "https://www.hotelhermitagemontecarlo.com/fr/restaurant/labysse",
+    grad: "grad-mint", emoji: "🍱"
+  },
+  {
+    name: "Les Ambassadeurs — Christophe Cussac",
+    subtitle: "Hôtel Métropole · Monte-Carlo",
+    desc: "Deux étoiles Michelin depuis 2024 pour ce chef ami de Joël Robuchon. Cuisine de tradition française d'excellence dans le palace Métropole. Note TheFork de 9.8 — parmi les meilleures de Monaco.",
+    tag: "etoile",
+    badge: "badge-gold", badgeLabel: "⭐⭐ Michelin",
+    michelin: 2,
+    rating: "9.8", ratingSource: "TheFork",
+    trustScore: "4.8/5", trustReviews: "490+ avis",
+    price: "200–350 € / pers.",
+    hours: "Dîner (lun.–sam.)",
+    link: "https://www.metropole.com/fr/dining/les-ambassadeurs",
+    grad: "grad-lavender", emoji: "🎖"
+  },
+  {
+    name: "Rampoldi",
+    subtitle: "3 Av. des Spélugues · Monte-Carlo",
+    desc: "Bistrot chic au décor rouge et noir signé, fournisseur des plus belles tables de Monte-Carlo. Le chef Antonio Salvatore (1 étoile Michelin) y signe une carte italienne raffinée. Note 9.2 sur TheFork.",
+    tag: "bistronomie",
+    badge: "badge-red", badgeLabel: "⭐ Michelin",
+    michelin: 1,
+    rating: "9.2", ratingSource: "TheFork",
+    trustScore: "4.6/5", trustReviews: "1 200+ avis",
+    price: "80–150 € / pers.",
+    hours: "Déjeuner & Dîner (tlj)",
+    link: "https://www.rampoldi.mc/",
+    grad: "grad-rose", emoji: "🍝"
+  },
+  {
+    name: "Elsa — Monte-Carlo Beach",
+    subtitle: "Monte-Carlo Beach · Roquebrune",
+    desc: "Premier restaurant étoilé 100 % bio au monde, récemment récompensé par le Guide Michelin 2025. Produits de la mer, cuisine responsable et vue spectaculaire. Une adresse avant-gardiste sur la Riviera.",
+    tag: "vue-mer",
+    badge: "badge-green", badgeLabel: "⭐ Michelin · Bio",
+    michelin: 1,
+    rating: "9.5", ratingSource: "Michelin Guide",
+    trustScore: "4.7/5", trustReviews: "380+ avis",
+    price: "120–195 € / pers.",
+    hours: "Déjeuner & Dîner (saison estivale)",
+    link: "https://www.monte-carlobeach.com/fr/restaurant/elsa",
+    grad: "grad-mint", emoji: "🌿"
+  }
+];
+
+// ── BUILD RESTAURANTS ──
+const rGrid = document.getElementById('restaurantsGrid');
+restaurants.forEach((r, i) => {
+  const card = document.createElement('div');
+  card.className = 'place-card';
+  card.dataset.tag = r.tag;
+  card.style.animationDelay = `${i * 0.08}s`;
+  let michelinHtml = '';
+  for(let m = 0; m < r.michelin; m++) michelinHtml += '<div class="michelin-star">✦</div>';
+  card.innerHTML = `
+    <div class="place-card-header ${r.grad}">${r.emoji}</div>
+    <div class="place-card-body">
+      <div class="michelin-stars">${michelinHtml}</div>
+      <span class="place-badge ${r.badge}">${r.badgeLabel}</span>
+      <div class="place-name">${r.name}</div>
+      <div class="place-subtitle">📍 ${r.subtitle}</div>
+      <div class="place-desc">${r.desc}</div>
+      <div class="stars-row">
+        <div class="stars">★★★★★</div>
+        <div class="rating-badge">${r.rating}</div>
+        <div class="rating-source">${r.ratingSource}</div>
+      </div>
+      <div class="trust-row">
+        <div class="trust-logo">Trustpilot</div>
+        <div class="trust-score">${r.trustScore}</div>
+        <div class="trust-reviews">(${r.trustReviews})</div>
+      </div>
+      <div class="place-info-row"><span>🕐</span><span>${r.hours}</span></div>
+      <div class="place-price-label">Prix indicatif</div>
+      <div class="place-price">${r.price}</div>
+      <a href="${r.link}" target="_blank" class="place-cta">Réserver →</a>
+    </div>`;
+  rGrid.appendChild(card);
+});
+
+// ── HOTELS DATA ──
+const hotels = [
+  {
+    name: "Hôtel de Paris Monte-Carlo",
+    subtitle: "Place du Casino · Palace 5★",
+    desc: "Le palace mythique de Monaco. Louis XV 3 étoiles, spa d'exception, vue sur la Place du Casino. Ouvert depuis 1864, il incarne l'âme historique de la Principauté. Classement #1 à Monaco.",
+    tag: "palace",
+    badge: "badge-gold", badgeLabel: "👑 Palace 5★",
+    rating: "9.4", ratingSource: "Booking.com",
+    trustScore: "4.9/5", trustReviews: "2 400+ avis",
+    price: "À partir de 600 € / nuit",
+    features: "Piscine · Spa · 6 restaurants · Vue Casino",
+    link: "https://www.hoteldeparismontecarlo.com/",
+    grad: "grad-gold", emoji: "🏛"
+  },
+  {
+    name: "Hôtel Hermitage Monte-Carlo",
+    subtitle: "Square Beaumarchais · Belle Époque 5★",
+    desc: "Palais Belle Époque classé monument historique, avec la célèbre coupole Gustave Eiffel dans le hall. Vue imprenable sur le Port Hercule. Chef Yannick Alléno et ses deux restaurants étoilés.",
+    tag: "palace",
+    badge: "badge-gold", badgeLabel: "👑 Palace 5★",
+    rating: "9.2", ratingSource: "Tripadvisor",
+    trustScore: "4.8/5", trustReviews: "1 850+ avis",
+    price: "À partir de 450 € / nuit",
+    features: "Spa Thermes Marins · Vue port · Restaurants étoilés",
+    link: "https://www.hotelhermitagemontecarlo.com/",
+    grad: "grad-lavender", emoji: "🏰"
+  },
+  {
+    name: "Fairmont Monte Carlo",
+    subtitle: "12 Av. des Spélugues · 5★",
+    desc: "Vue panoramique sur la mer depuis le 10e étage. Nikki Beach, piscine intérieure/extérieure chauffée, bar à cocktails primé. Idéalement situé entre le Casino et le Port Hercule.",
+    tag: "resort",
+    badge: "badge-blue", badgeLabel: "🏊 Resort 5★",
+    rating: "10", ratingSource: "Booking.com",
+    trustScore: "4.7/5", trustReviews: "3 100+ avis",
+    price: "À partir de 380 € / nuit",
+    features: "Nikki Beach · 2 piscines · Spa · Vue mer",
+    link: "https://www.fairmont.com/monte-carlo/",
+    grad: "grad-azure", emoji: "🌅"
+  },
+  {
+    name: "Monte-Carlo Bay Hotel & Resort",
+    subtitle: "Av. Princesse Grace · 4★ Resort",
+    desc: "Le coup de cœur familles ! Lagon à fond de sable alimenté en eau de mer, chef Marcel Ravin au Blue Bay (2★ Michelin), jardins méditerranéens luxuriants. L'hôtel resort préféré des voyageurs.",
+    tag: "resort",
+    badge: "badge-green", badgeLabel: "🌿 Resort 4★",
+    rating: "9.0", ratingSource: "Hotels.com",
+    trustScore: "4.6/5", trustReviews: "2 700+ avis",
+    price: "À partir de 280 € / nuit",
+    features: "Lagon · Blue Bay (2★) · Jardin · Plage",
+    link: "https://www.montecarlobay.com/",
+    grad: "grad-mint", emoji: "🌊"
+  },
+  {
+    name: "Port Palace",
+    subtitle: "7 Av. J.F. Kennedy · Boutique 4★",
+    desc: "Boutique-hôtel confidentiel avec vue imprenable sur le Port Hercule. Chambres modulables à l'univers marin, rooftop panoramique, service très personnalisé. Le coup de cœur originalité.",
+    tag: "boutique",
+    badge: "badge-blue", badgeLabel: "🌿 Boutique 4★",
+    rating: "9.1", ratingSource: "Tripadvisor",
+    trustScore: "4.7/5", trustReviews: "980+ avis",
+    price: "À partir de 250 € / nuit",
+    features: "Rooftop · Vue port · Service VIP · Déco marine",
+    link: "https://www.portpalace.com/",
+    grad: "grad-sky", emoji: "⛵"
+  },
+  {
+    name: "Alfred Hotels Monaco",
+    subtitle: "Ex-Forum · Rénové 4★",
+    desc: "Hôtel entièrement rénové avec rooftop et prosecco offert à l'arrivée. Literie premium, cafetière Nespresso, petit-déjeuner plébiscité. Note parfaite 10/10 sur Booking.com — le rapport qualité/prix de Monaco.",
+    tag: "boutique",
+    badge: "badge-green", badgeLabel: "✨ Rénové 4★",
+    rating: "10", ratingSource: "Booking.com",
+    trustScore: "4.8/5", trustReviews: "540+ avis",
+    price: "À partir de 190 € / nuit",
+    features: "Rooftop bar · Petit-déjeuner inclus · Central",
+    link: "https://www.alfredhotels.mc/",
+    grad: "grad-rose", emoji: "🥂"
+  }
+];
+
+// ── BUILD HOTELS ──
+const hGrid = document.getElementById('hotelsGrid');
+hotels.forEach((h, i) => {
+  const card = document.createElement('div');
+  card.className = 'place-card';
+  card.dataset.tag = h.tag;
+  card.style.animationDelay = `${i * 0.08}s`;
+  card.innerHTML = `
+    <div class="place-card-header ${h.grad}">${h.emoji}</div>
+    <div class="place-card-body">
+      <span class="place-badge ${h.badge}">${h.badgeLabel}</span>
+      <div class="place-name">${h.name}</div>
+      <div class="place-subtitle">📍 ${h.subtitle}</div>
+      <div class="place-desc">${h.desc}</div>
+      <div class="stars-row">
+        <div class="stars">★★★★★</div>
+        <div class="rating-badge">${h.rating}</div>
+        <div class="rating-source">${h.ratingSource}</div>
+      </div>
+      <div class="trust-row">
+        <div class="trust-logo">Trustpilot</div>
+        <div class="trust-score">${h.trustScore}</div>
+        <div class="trust-reviews">(${h.trustReviews})</div>
+      </div>
+      <div class="place-info-row"><span>✨</span><span>${h.features}</span></div>
+      <div class="place-price-label">Tarif indicatif</div>
+      <div class="place-price">${h.price}</div>
+      <a href="${h.link}" target="_blank" class="place-cta">Voir disponibilités →</a>
+    </div>`;
+  hGrid.appendChild(card);
+});
+
+// ── NEWSLETTER ──
+function handleNewsletter() {
+  const email = document.getElementById('nlEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('nlEmail').style.borderColor = '#ff6b6b';
+    return;
+  }
+  document.getElementById('nlEmail').style.borderColor = '#2ECC71';
+  document.getElementById('nlSuccess').style.display = 'block';
+  document.getElementById('nlEmail').value = '';
+}
+</script>
+</body>
+</html>
